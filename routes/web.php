@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/events/{event}', [EventController::class, 'update'])->middleware(['role:superadmin,admin', 'sidebar_access:events'])->name('events.update');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])->middleware(['role:superadmin,admin', 'sidebar_access:events'])->name('events.destroy');
     Route::get('/classmeet-flow', [ClassmeetFlowController::class, 'index'])->middleware(['role:superadmin,admin', 'sidebar_access:classmeet_flow'])->name('classmeet-flow.index');
+    Route::get('/classmeetflow', [ClassmeetFlowController::class, 'index'])->middleware(['role:superadmin,admin', 'sidebar_access:classmeet_flow'])->name('classmeetflow.index');
     Route::post('/classmeet-flow', [ClassmeetFlowController::class, 'store'])->middleware(['role:superadmin,admin', 'sidebar_access:classmeet_flow'])->name('classmeet-flow.store');
     Route::put('/classmeet-flow/{classmeet}', [ClassmeetFlowController::class, 'update'])->middleware(['role:superadmin,admin', 'sidebar_access:classmeet_flow'])->name('classmeet-flow.update');
     Route::delete('/classmeet-flow/{classmeet}', [ClassmeetFlowController::class, 'destroy'])->middleware(['role:superadmin,admin', 'sidebar_access:classmeet_flow'])->name('classmeet-flow.destroy');
